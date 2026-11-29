@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://67uknsciq8u0" path="res://notes.gd" id="2_j2eoc"]
 [ext_resource type="Script" uid="uid://da2lav322ovk0" path="res://held.gd" id="3_7mckg"]
 [ext_resource type="Texture2D" uid="uid://kksd0ke4vv2s" path="res://assets/Circle.png" id="5_tysh6"]
-[ext_resource type="AudioStream" uid="uid://dnmv4ervidyqh" path="res://assets/Songs/bodyschart.mp3" id="6_567bu"]
+[ext_resource type="AudioStream" uid="uid://cr7n844qktst4" path="res://assets/Songs/06 Bodys.mp3" id="6_567bu"]
 [ext_resource type="FontFile" uid="uid://blx6yco87sn67" path="res://assets/Fonts/songs.ttf" id="6_dob7g"]
 [ext_resource type="Texture2D" uid="uid://c2hnyaw2ajaiv" path="res://assets/Open.png" id="8_q6i3i"]
 [ext_resource type="Texture2D" uid="uid://biyf5dg04nhgs" path="res://assets/block.png" id="9_567bu"]
@@ -521,7 +521,6 @@ vertical_alignment = 1
 script = ExtResource("13_g2wh3")
 
 [node name="disclaimer" type="Node2D" parent="."]
-visible = false
 
 [node name="bg" type="Sprite2D" parent="disclaimer"]
 position = Vector2(1152, 648)
@@ -529,25 +528,23 @@ scale = Vector2(1152, 648)
 texture = ExtResource("2_eort7")
 
 [node name="warning" type="RichTextLabel" parent="disclaimer"]
-offset_left = 869.0
-offset_top = 284.0
-offset_right = 1445.0
-offset_bottom = 440.0
+offset_top = 280.0
+offset_right = 2304.0
+offset_bottom = 474.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("6_dob7g")
-theme_override_font_sizes/normal_font_size = 128
+theme_override_font_sizes/normal_font_size = 140
 text = "Warning"
 horizontal_alignment = 1
 
 [node name="lyrics2" type="RichTextLabel" parent="disclaimer"]
-offset_left = 558.0
-offset_top = 585.0
-offset_right = 1759.0
-offset_bottom = 1093.0
+offset_top = 537.0
+offset_right = 2304.0
+offset_bottom = 1045.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_constants/line_separation = 15
 theme_override_fonts/normal_font = ExtResource("12_g2wh3")
-theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/normal_font_size = 48
 text = "The album this project is themed around 
 contains lyrics about mature themes such as:
 drugs, alcohol, sex

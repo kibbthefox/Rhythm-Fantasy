@@ -7,7 +7,7 @@ var beat:int = 1
 var select:int = 0
 var song:Array = G.bodys
 var bp = song[0]
-var playing:bool = true
+var playing:bool = false
 
 # Sets point + combo text
 func _process(_delta: float) -> void:
@@ -16,8 +16,11 @@ func _process(_delta: float) -> void:
 	$combo.text = "Combo
 "+str(G.combo)
 
-
 func _physics_process(_delta: float) -> void:
+	if playing == false:
+		if Input.is_action_just_pressed(str("lc")):
+			$disclaimer.visible = false
+			playing = true
 	if playing == true:
 		bp = song[select]
 		# Starts song
