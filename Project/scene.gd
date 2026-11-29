@@ -25,6 +25,17 @@ func _physics_process(_delta: float) -> void:
 			$Music.play()
 			select += 1
 			bp = song[select]
+		# helps 'bodys' get on tempo
+		if bp == 6:
+			for i in 32:
+				get_tree().root.get_node("Scene").get_node("notes").get_node(str(i)).resetpos += 25
+			select += 1
+			bp = song[select]
+		if bp == 7:
+			for i in 32:
+				get_tree().root.get_node("Scene").get_node("notes").get_node(str(i)).resetpos -= 25
+			select += 1
+			bp = song[select]
 		# Tells notes to go
 		if beattime == 1 and bp !=3 and bp !=5:
 			go(song[select+beat])

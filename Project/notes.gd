@@ -6,7 +6,7 @@ var resetpos = position.y
 
 # Selects which note sprite to send down
 func note(incometype):
-	if position.y > resetpos:
+	if position.y > -1325:
 		# Redirects movement to the next sprite because it is already moving
 		get_tree().root.get_node("Scene").get_node("notes").get_node(str(int(self.name)+4)).note(incometype)
 	else:
@@ -17,6 +17,7 @@ func note(incometype):
 			get_tree().root.get_node("Scene").get_node("held").get_node(str(int(int(self.name) - 4*floor(float(self.name) / 4.0)))).going = true
 		if type == 3: # Ends cloning
 			get_tree().root.get_node("Scene").get_node("held").get_node(str(int(int(self.name) - 4*floor(float(self.name) / 4.0)))).going = false
+		position.y = resetpos
 		going = true
 
 # Moves note down

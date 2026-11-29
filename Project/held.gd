@@ -3,10 +3,11 @@ extends Sprite2D
 var going:bool = false
 var time:int = 16
 var clonebool:bool = false
+var startpos = -1416.0
 
 
 func _ready() -> void:
-	position.y = -1416.0
+	position.y = startpos
 
 # Clones every beat when active and moves them forward
 func _physics_process(_delta: float) -> void:

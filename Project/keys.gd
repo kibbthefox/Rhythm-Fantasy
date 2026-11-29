@@ -1,10 +1,13 @@
 extends Sprite2D
 
 var keybind:String = "v"
-var active:Array = [-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]
+var active:Array = [-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]
 var w1:int = 0
 var w2:int = 0
 var w3:int = 0
+var w4:int = 0
+var wa:int = 0
+var wb:int = 0
 var three = false
 @onready var path = get_tree().root.get_node("Scene").get_node("notes")
 
@@ -21,11 +24,11 @@ func _ready() -> void:
 func _input(_event: InputEvent) -> void:
 	# Finds the closest note when key is released
 	if Input.is_action_just_released(str(keybind)):
-		for i in 6:
-			if path.get_node(str(int(self.name)+4*i)).position.y > -639.0:
+		for i in 8:
+			if path.get_node(str(int(self.name)+4*i)).position.y > -1325:
 				active[i] = path.get_node(str(int(self.name)+4*i)).position.y
 			else:
-				active[i] = -1000.0
+				active[i] = -1325
 		if abs(1176.0 - active[0]) < abs(1176.0 - active[1]):
 			w1 = 0
 		else:
@@ -34,24 +37,34 @@ func _input(_event: InputEvent) -> void:
 			w2 = 2
 		else:
 			w2 = 3
-		if abs(1176.0 - active[w1]) < abs(1176.0 - active[w2]) and \
-		abs(1176.0 - active[w1]) < abs(1176.0 - active[w3]):
-			if path.get_node(str(int(self.name)+w1*4)).type == 3:
-				if path.get_node(str(int(self.name)+w1*4)).position.y >= 1026 and 1326 >= path.get_node(str(int(self.name)+w1*4)).position.y:
+		if abs(1176.0 - active[4]) < abs(1176.0 - active[5]):
+			w3 = 4
+		else:
+			w3 = 5
+		if abs(1176.0 - active[6]) < abs(1176.0 - active[7]):
+			w4 = 6
+		else:
+			w4 = 7
+		
+		if abs(1176.0 - active[w1]) < abs(1176.0 - active[w2]):
+			wa = w1
+		else:
+			wa = w2
+		if abs(1176.0 - active[w3]) < abs(1176.0 - active[w4]):
+			wb = w3
+		else:
+			wb = w4
+		
+		if abs(1176.0 - active[wa]) < abs(1176.0 - active[wb]):
+			if path.get_node(str(int(self.name)+wa*4)).type == 3:
+				if path.get_node(str(int(self.name)+wa*4)).position.y >= 1026 and 1326 >= path.get_node(str(int(self.name)+wa*4)).position.y:
 					three = true
-				hit(int(self.name)+w1*4,3)
-		elif abs(1176.0 - active[w2]) < abs(1176.0 - active[w1]) and \
-		abs(1176.0 - active[w2]) < abs(1176.0 - active[w3]):
-			if path.get_node(str(int(self.name)+w2*4)).type == 3:
-				if path.get_node(str(int(self.name)+w2*4)).position.y >= 1026 and 1326 >= path.get_node(str(int(self.name)+w2*4)).position.y:
+				hit(int(self.name)+wa*4,3)
+		elif abs(1176.0 - active[wb]) < abs(1176.0 - active[wa]):
+			if path.get_node(str(int(self.name)+wb*4)).type == 3:
+				if path.get_node(str(int(self.name)+wb*4)).position.y >= 1026 and 1326 >= path.get_node(str(int(self.name)+wb*4)).position.y:
 					three = true
-				hit(int(self.name)+w2*4,3)
-		elif abs(1176.0 - active[w3]) < abs(1176.0 - active[w1]) and \
-		abs(1176.0 - active[w3]) < abs(1176.0 - active[w2]):
-			if path.get_node(str(int(self.name)+w3*4)).type == 3:
-				if path.get_node(str(int(self.name)+w3*4)).position.y >= 1026 and 1326 >= path.get_node(str(int(self.name)+w3*4)).position.y:
-					three = true
-				hit(int(self.name)+w3*4,3)
+				hit(int(self.name)+wb*4,3)
 
 	# Visual of if note is pressed down
 	if Input.is_action_pressed(str(keybind)):
@@ -61,7 +74,7 @@ func _input(_event: InputEvent) -> void:
 		get_tree().root.get_node("Scene").get_node("fill").get_node(str(self.name)).visible = false
 	# Finds the closest note when key is pressed
 	if Input.is_action_just_pressed(str(keybind)):
-		for i in 6:
+		for i in 8:
 			if path.get_node(str(int(self.name)+4*i)).position.y > -1335.0:
 				active[i] = path.get_node(str(int(self.name)+4*i)).position.y
 			else:
@@ -78,18 +91,26 @@ func _input(_event: InputEvent) -> void:
 			w3 = 4
 		else:
 			w3 = 5
-		if abs(1176.0 - active[w1]) < abs(1176.0 - active[w2]) and \
-		abs(1176.0 - active[w1]) < abs(1176.0 - active[w3]):
-			if path.get_node(str(int(self.name)+w1*4)).type == 1 or path.get_node(str(int(self.name)+w1*4)).type == 2:
-				hit(int(self.name)+w1*4,path.get_node(str(int(self.name)+w1*4)).type)
-		elif abs(1176.0 - active[w2]) < abs(1176.0 - active[w1]) and \
-		abs(1176.0 - active[w2]) < abs(1176.0 - active[w3]):
-			if path.get_node(str(int(self.name)+w2*4)).type == 1 or path.get_node(str(int(self.name)+w2*4)).type == 2:
-				hit(int(self.name)+w2*4 ,path.get_node(str(int(self.name)+w2*4)).type)
-		elif abs(1176.0 - active[w3]) < abs(1176.0 - active[w1]) and \
-		abs(1176.0 - active[w3]) < abs(1176.0 - active[w2]):
-			if path.get_node(str(int(self.name)+w3*4)).type == 1 or path.get_node(str(int(self.name)+w3*4)).type == 2:
-				hit(int(self.name)+w3*4 ,path.get_node(str(int(self.name)+w3*4)).type)
+		if abs(1176.0 - active[6]) < abs(1176.0 - active[7]):
+			w4 = 6
+		else:
+			w4 = 7
+		
+		if abs(1176.0 - active[w1]) < abs(1176.0 - active[w2]):
+			wa = w1
+		else:
+			wa = w2
+		if abs(1176.0 - active[w3]) < abs(1176.0 - active[w4]):
+			wb = w3
+		else:
+			wb = w4
+		
+		if abs(1176.0 - active[wa]) < abs(1176.0 - active[wb]):
+			if path.get_node(str(int(self.name)+wa*4)).type == 1 or path.get_node(str(int(self.name)+wa*4)).type == 2:
+				hit(int(self.name)+wa*4,path.get_node(str(int(self.name)+wa*4)).type)
+		elif abs(1176.0 - active[wb]) < abs(1176.0 - active[wa]):
+			if path.get_node(str(int(self.name)+wb*4)).type == 1 or path.get_node(str(int(self.name)+wb*4)).type == 2:
+				hit(int(self.name)+wb*4 ,path.get_node(str(int(self.name)+wb*4)).type)
 
 # Adds points based on distance and tells notes they are hit
 func hit(note:int,type:int):
