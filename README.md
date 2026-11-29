@@ -2,7 +2,7 @@
 ## General Information
 This project is a four-lane rhythm game centered around the album 'Twin Fantasy' by Car Seat Headrest.
 
-I used Godot (GDScript) for scripting and Pixlr (Photo editing website) for making assets. I made it for the [Hackclub](https://hackclub.com/) Program [Stardance](https://stardance.hackclub.com/home). 
+I used Godot (GDScript) for scripting and Pixlr (Photo editing website) for making assets. I made it for the [Hackclub](https://hackclub.com/) Program [Shredder](https://shredder.hackclub.com/home). 
 
 ## Links
 
