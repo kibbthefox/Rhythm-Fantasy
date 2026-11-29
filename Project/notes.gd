@@ -20,13 +20,10 @@ func note(incometype):
 		position.y = resetpos
 		going = true
 
-# Moves note down
-func _physics_process(_delta: float) -> void:
-	if going == true:
-		position.y += 10
-
 # Resets note once it goes offscreen + tells text if note is missed + resets if a held note is broken
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if going == true: 
+		position.y += 10 * delta * Engine.physics_ticks_per_second
 	if G.holdstatus[int(int(self.name) - 4*floor(float(self.name) / 4.0))] == 2 and type == 3:
 		going = false
 		position.y = resetpos

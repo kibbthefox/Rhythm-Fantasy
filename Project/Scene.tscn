@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://7meloxhw6y8d"]
+[gd_scene load_steps=17 format=3 uid="uid://7meloxhw6y8d"]
 
 [ext_resource type="Texture2D" uid="uid://d0ocy815quvl5" path="res://assets/IMG_3691.JPG" id="1_4cvuw"]
 [ext_resource type="Script" uid="uid://dsk5wi2bepq2s" path="res://scene.gd" id="1_j2eoc"]
@@ -14,6 +14,8 @@
 [ext_resource type="Script" uid="uid://b2rnabesvouhi" path="res://keys.gd" id="10_3hyav"]
 [ext_resource type="FontFile" uid="uid://bmg3iphpoi20d" path="res://assets/Fonts/lyrics.ttf" id="12_g2wh3"]
 [ext_resource type="Script" uid="uid://jxnddx4suf8v" path="res://rating.gd" id="13_g2wh3"]
+[ext_resource type="Texture2D" uid="uid://bpoqoonuyvaqi" path="res://assets/tf design.jpg" id="15_2lf55"]
+[ext_resource type="Script" uid="uid://6hvtchvpxk40" path="res://menu.gd" id="15_qqsh0"]
 
 [node name="Scene" type="Node2D"]
 script = ExtResource("1_j2eoc")
@@ -40,6 +42,28 @@ texture = ExtResource("1_4cvuw")
 region_enabled = true
 region_rect = Rect2(145, 60, 400, 590)
 
+[node name="beat2" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1152, 576)
+scale = Vector2(426, 7)
+texture = ExtResource("2_eort7")
+
+[node name="beat4" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1152, 876)
+scale = Vector2(426, 7)
+texture = ExtResource("2_eort7")
+
+[node name="beat3" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1152, 276)
+scale = Vector2(426, 7)
+texture = ExtResource("2_eort7")
+
+[node name="beat lines" type="Node2D" parent="."]
+position = Vector2(1152, 816)
+scale = Vector2(426, 5.00002)
+
 [node name="points" type="RichTextLabel" parent="."]
 offset_left = 84.0
 offset_top = 115.0
@@ -51,6 +75,7 @@ theme_override_font_sizes/normal_font_size = 64
 text = "Points
 ###"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="combo" type="RichTextLabel" parent="."]
 offset_left = 84.0
@@ -63,6 +88,7 @@ theme_override_font_sizes/normal_font_size = 64
 text = "Combo
 ###"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="lyrics" type="RichTextLabel" parent="."]
 offset_left = 1614.0
@@ -151,7 +177,7 @@ horizontal_alignment = 2
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_567bu")
-volume_db = -2.33
+volume_db = -8.0
 
 [node name="held" type="Node2D" parent="."]
 
@@ -465,6 +491,7 @@ shortcut_keys_enabled = false
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("13_g2wh3")
+metadata/_edit_use_anchors_ = true
 
 [node name="1" type="RichTextLabel" parent="ratingtext"]
 offset_left = 954.0
@@ -483,6 +510,7 @@ shortcut_keys_enabled = false
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("13_g2wh3")
+metadata/_edit_use_anchors_ = true
 
 [node name="2" type="RichTextLabel" parent="ratingtext"]
 offset_left = 1182.0
@@ -501,6 +529,7 @@ shortcut_keys_enabled = false
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("13_g2wh3")
+metadata/_edit_use_anchors_ = true
 
 [node name="3" type="RichTextLabel" parent="ratingtext"]
 offset_left = 1410.0
@@ -519,8 +548,98 @@ shortcut_keys_enabled = false
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("13_g2wh3")
+metadata/_edit_use_anchors_ = true
+
+[node name="menu" type="Node2D" parent="."]
+visible = false
+script = ExtResource("15_qqsh0")
+
+[node name="bg" type="Sprite2D" parent="menu"]
+position = Vector2(1152, 648)
+scale = Vector2(1152, 648)
+texture = ExtResource("2_eort7")
+
+[node name="cover" type="Sprite2D" parent="menu"]
+position = Vector2(1906, 545)
+scale = Vector2(0.993929, 0.993929)
+texture = ExtResource("1_4cvuw")
+
+[node name="graphic" type="Sprite2D" parent="menu"]
+position = Vector2(385, 926)
+scale = Vector2(0.708571, 0.708571)
+texture = ExtResource("15_2lf55")
+region_enabled = true
+region_rect = Rect2(200, 300, 800, 700)
+
+[node name="title" type="RichTextLabel" parent="menu"]
+offset_top = 112.0
+offset_right = 2304.0
+offset_bottom = 306.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 140
+text = "Rhythm Fantasy"
+horizontal_alignment = 1
+
+[node name="play" type="Button" parent="menu"]
+offset_left = 951.0
+offset_top = 569.0
+offset_right = 1390.0
+offset_bottom = 757.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_g2wh3")
+theme_override_font_sizes/font_size = 86
+text = "play"
+flat = true
+icon_alignment = 1
+
+[node name="about" type="Button" parent="menu"]
+offset_left = 184.0
+offset_top = 344.0
+offset_right = 623.0
+offset_bottom = 532.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_g2wh3")
+theme_override_font_sizes/font_size = 86
+text = "about"
+flat = true
+icon_alignment = 1
+
+[node name="settings" type="Button" parent="menu"]
+offset_left = 1691.0
+offset_top = 948.0
+offset_right = 2130.0
+offset_bottom = 1136.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_g2wh3")
+theme_override_font_sizes/font_size = 86
+text = "settings"
+flat = true
+icon_alignment = 1
 
 [node name="disclaimer" type="Node2D" parent="."]
+visible = false
 
 [node name="bg" type="Sprite2D" parent="disclaimer"]
 position = Vector2(1152, 648)
@@ -537,7 +656,7 @@ theme_override_font_sizes/normal_font_size = 140
 text = "Warning"
 horizontal_alignment = 1
 
-[node name="lyrics2" type="RichTextLabel" parent="disclaimer"]
+[node name="disclaimer" type="RichTextLabel" parent="disclaimer"]
 offset_top = 537.0
 offset_right = 2304.0
 offset_bottom = 1045.0
@@ -556,3 +675,7 @@ click anywhere to continue"
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 1
+
+[connection signal="pressed" from="menu/play" to="menu" method="_on_play_pressed"]
+[connection signal="pressed" from="menu/about" to="menu" method="_on_about_pressed"]
+[connection signal="pressed" from="menu/settings" to="menu" method="_on_settings_pressed"]

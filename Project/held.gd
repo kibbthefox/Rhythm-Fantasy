@@ -18,11 +18,11 @@ func _physics_process(_delta: float) -> void:
 			time = 1
 	else:
 		time = 16
-	if clonebool == true:
-		position.y += 10
 
 # Deletes Clones
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if clonebool == true: 
+		position.y += 10 * delta * Engine.physics_ticks_per_second
 	if position.y >= 1454.0:
 		queue_free()
 	if clonebool == false:

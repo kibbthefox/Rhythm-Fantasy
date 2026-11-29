@@ -17,10 +17,8 @@ func _process(_delta: float) -> void:
 "+str(G.combo)
 
 func _physics_process(_delta: float) -> void:
-	if playing == false:
-		if Input.is_action_just_pressed(str("lc")):
-			$disclaimer.visible = false
-			playing = true
+	if Input.is_action_just_pressed(str("lc")):
+		$disclaimer.visible = false
 	if playing == true:
 		bp = song[select]
 		# Starts song
@@ -42,6 +40,7 @@ func _physics_process(_delta: float) -> void:
 		# Tells notes to go
 		if beattime == 1 and bp !=3 and bp !=5:
 			go(song[select+beat])
+			print(song[select+beat])
 		# Counts measures/beats
 		beattime +=  1
 		measuretime += 1
