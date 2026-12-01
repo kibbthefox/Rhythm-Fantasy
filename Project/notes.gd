@@ -6,7 +6,7 @@ var resetpos = position.y
 
 # Selects which note sprite to send down
 func note(incometype):
-	if position.y > -1325:
+	if position.y > resetpos + 25:
 		# Redirects movement to the next sprite because it is already moving
 		get_tree().root.get_node("Scene").get_node("notes").get_node(str(int(self.name)+4)).note(incometype)
 	else:
@@ -20,10 +20,14 @@ func note(incometype):
 		position.y = resetpos
 		going = true
 
-# Resets note once it goes offscreen + tells text if note is missed + resets if a held note is broken
-func _process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if going == true: 
-		position.y += 10 * delta * Engine.physics_ticks_per_second
+		position.y += 10
+
+# Resets note once it goes offscreen + tells text if note is missed + resets if a held note is broken
+func _process(_delta: float) -> void:
+#	if going == true: 
+#		position.y += 10 * delta * Engine.physics_ticks_per_second
 	if G.holdstatus[int(int(self.name) - 4*floor(float(self.name) / 4.0))] == 2 and type == 3:
 		going = false
 		position.y = resetpos

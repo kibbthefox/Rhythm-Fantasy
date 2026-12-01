@@ -7,7 +7,7 @@ var beat:int = 1
 var select:int = 0
 var song:Array = G.bodys
 var bp = song[0]
-var playing:bool = false
+var playing:bool = true
 
 # Sets point + combo text
 func _process(_delta: float) -> void:

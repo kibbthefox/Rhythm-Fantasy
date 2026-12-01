@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://7meloxhw6y8d"]
+[gd_scene load_steps=18 format=3 uid="uid://7meloxhw6y8d"]
 
 [ext_resource type="Texture2D" uid="uid://d0ocy815quvl5" path="res://assets/IMG_3691.JPG" id="1_4cvuw"]
 [ext_resource type="Script" uid="uid://dsk5wi2bepq2s" path="res://scene.gd" id="1_j2eoc"]
@@ -14,8 +14,11 @@
 [ext_resource type="Script" uid="uid://b2rnabesvouhi" path="res://keys.gd" id="10_3hyav"]
 [ext_resource type="FontFile" uid="uid://bmg3iphpoi20d" path="res://assets/Fonts/lyrics.ttf" id="12_g2wh3"]
 [ext_resource type="Script" uid="uid://jxnddx4suf8v" path="res://rating.gd" id="13_g2wh3"]
-[ext_resource type="Texture2D" uid="uid://bpoqoonuyvaqi" path="res://assets/tf design.jpg" id="15_2lf55"]
-[ext_resource type="Script" uid="uid://6hvtchvpxk40" path="res://menu.gd" id="15_qqsh0"]
+[ext_resource type="Script" uid="uid://b5i8u8tuncnlb" path="res://menu.gd" id="15_qqsh0"]
+[ext_resource type="Texture2D" uid="uid://b2frwd7qqc4iv" path="res://assets/graphic.png" id="16_qqsh0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k2vra"]
+radius = 233.338
 
 [node name="Scene" type="Node2D"]
 script = ExtResource("1_j2eoc")
@@ -25,16 +28,6 @@ position = Vector2(1152, 648)
 scale = Vector2(1152, 648)
 texture = ExtResource("2_eort7")
 
-[node name="White" type="Sprite2D" parent="."]
-position = Vector2(363, 648)
-scale = Vector2(363, 648)
-texture = ExtResource("2_eort7")
-
-[node name="White2" type="Sprite2D" parent="."]
-position = Vector2(1941, 648)
-scale = Vector2(363, 648)
-texture = ExtResource("2_eort7")
-
 [node name="cover" type="Sprite2D" parent="."]
 position = Vector2(363, 656)
 scale = Vector2(1.32929, 1.32929)
@@ -42,27 +35,27 @@ texture = ExtResource("1_4cvuw")
 region_enabled = true
 region_rect = Rect2(145, 60, 400, 590)
 
-[node name="beat2" type="Sprite2D" parent="."]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1152, 576)
-scale = Vector2(426, 7)
-texture = ExtResource("2_eort7")
-
-[node name="beat4" type="Sprite2D" parent="."]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1152, 876)
-scale = Vector2(426, 7)
-texture = ExtResource("2_eort7")
-
-[node name="beat3" type="Sprite2D" parent="."]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1152, 276)
-scale = Vector2(426, 7)
-texture = ExtResource("2_eort7")
-
 [node name="beat lines" type="Node2D" parent="."]
 position = Vector2(1152, 816)
 scale = Vector2(426, 5.00002)
+
+[node name="beat2" type="Sprite2D" parent="beat lines"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, -47.9998)
+scale = Vector2(1, 1.39999)
+texture = ExtResource("2_eort7")
+
+[node name="beat4" type="Sprite2D" parent="beat lines"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, 12)
+scale = Vector2(1, 1.39999)
+texture = ExtResource("2_eort7")
+
+[node name="beat3" type="Sprite2D" parent="beat lines"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(0, -108)
+scale = Vector2(1, 1.39999)
+texture = ExtResource("2_eort7")
 
 [node name="points" type="RichTextLabel" parent="."]
 offset_left = 84.0
@@ -174,37 +167,37 @@ When we dance"
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_567bu")
-volume_db = -8.0
 
 [node name="held" type="Node2D" parent="."]
 
 [node name="0" type="Sprite2D" parent="held"]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(810, -1392)
+position = Vector2(810, -1339)
 scale = Vector2(0.1, 0.3)
 texture = ExtResource("1_4cvuw")
 script = ExtResource("3_7mckg")
 
 [node name="1" type="Sprite2D" parent="held"]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(1038, -1392)
+position = Vector2(1038, -1339)
 scale = Vector2(0.1, 0.3)
 texture = ExtResource("1_4cvuw")
 script = ExtResource("3_7mckg")
 
 [node name="2" type="Sprite2D" parent="held"]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(1266, -1392)
+position = Vector2(1266, -1339)
 scale = Vector2(0.1, 0.3)
 texture = ExtResource("1_4cvuw")
 script = ExtResource("3_7mckg")
 
 [node name="3" type="Sprite2D" parent="held"]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(1494, -1392)
+position = Vector2(1494, -1339)
 scale = Vector2(0.1, 0.3)
 texture = ExtResource("1_4cvuw")
 script = ExtResource("3_7mckg")
@@ -255,193 +248,193 @@ texture = ExtResource("9_q6i3i")
 [node name="notes" type="Node2D" parent="."]
 
 [node name="0" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1351)
+position = Vector2(810, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="1" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1351)
+position = Vector2(1038, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="2" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1351)
+position = Vector2(1266, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="3" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1351)
+position = Vector2(1494, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="4" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1351)
+position = Vector2(810, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="5" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1351)
+position = Vector2(1038, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="6" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1351)
+position = Vector2(1266, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="7" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1351)
+position = Vector2(1494, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="8" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1351)
+position = Vector2(810, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="9" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1351)
+position = Vector2(1038, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="10" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1351)
+position = Vector2(1266, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="11" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1351)
+position = Vector2(1494, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="12" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1351)
+position = Vector2(810, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="13" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1351)
+position = Vector2(1038, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="14" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1351)
+position = Vector2(1266, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="15" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1351)
+position = Vector2(1494, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="16" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1351)
+position = Vector2(810, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="17" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1351)
+position = Vector2(1038, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="18" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1351)
+position = Vector2(1266, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="19" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1351)
+position = Vector2(1494, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="20" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1351)
+position = Vector2(810, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="21" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1351)
+position = Vector2(1038, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="22" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1351)
+position = Vector2(1266, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="23" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1351)
+position = Vector2(1494, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="24" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1351)
+position = Vector2(810, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="25" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1351)
+position = Vector2(1038, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="26" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1351)
+position = Vector2(1266, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="27" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1351)
+position = Vector2(1494, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="28" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1351)
+position = Vector2(810, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="29" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1351)
+position = Vector2(1038, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="30" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1351)
+position = Vector2(1266, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="31" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1351)
+position = Vector2(1494, -1300)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
@@ -565,11 +558,9 @@ scale = Vector2(0.993929, 0.993929)
 texture = ExtResource("1_4cvuw")
 
 [node name="graphic" type="Sprite2D" parent="menu"]
-position = Vector2(385, 926)
-scale = Vector2(0.708571, 0.708571)
-texture = ExtResource("15_2lf55")
-region_enabled = true
-region_rect = Rect2(200, 300, 800, 700)
+position = Vector2(423, 893)
+scale = Vector2(0.583143, 0.583143)
+texture = ExtResource("16_qqsh0")
 
 [node name="title" type="RichTextLabel" parent="menu"]
 offset_top = 112.0
@@ -580,12 +571,13 @@ theme_override_fonts/normal_font = ExtResource("6_dob7g")
 theme_override_font_sizes/normal_font_size = 140
 text = "Rhythm Fantasy"
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="play" type="Button" parent="menu"]
-offset_left = 951.0
-offset_top = 569.0
-offset_right = 1390.0
-offset_bottom = 757.0
+offset_left = 921.0
+offset_top = 640.0
+offset_right = 1360.0
+offset_bottom = 828.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
@@ -599,12 +591,13 @@ theme_override_font_sizes/font_size = 86
 text = "play"
 flat = true
 icon_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="about" type="Button" parent="menu"]
 offset_left = 184.0
-offset_top = 344.0
+offset_top = 328.0
 offset_right = 623.0
-offset_bottom = 532.0
+offset_bottom = 516.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
@@ -618,6 +611,7 @@ theme_override_font_sizes/font_size = 86
 text = "about"
 flat = true
 icon_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="settings" type="Button" parent="menu"]
 offset_left = 1691.0
@@ -637,6 +631,122 @@ theme_override_font_sizes/font_size = 86
 text = "settings"
 flat = true
 icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="settings" type="Node2D" parent="."]
+visible = false
+
+[node name="bg" type="Sprite2D" parent="settings"]
+position = Vector2(1152, 648)
+scale = Vector2(1152, 648)
+texture = ExtResource("2_eort7")
+
+[node name="back" type="Button" parent="settings"]
+offset_top = 16.0
+offset_right = 439.0
+offset_bottom = 204.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_g2wh3")
+theme_override_font_sizes/font_size = 86
+text = "back
+"
+flat = true
+icon_alignment = 1
+
+[node name="musicvol" type="RichTextLabel" parent="settings"]
+offset_left = 66.0
+offset_top = 207.0
+offset_right = 709.0
+offset_bottom = 367.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 86
+text = "music volume:"
+vertical_alignment = 1
+
+[node name="beatlines" type="Button" parent="settings"]
+offset_left = 66.0
+offset_top = 367.0
+offset_right = 706.0
+offset_bottom = 527.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_dob7g")
+theme_override_font_sizes/font_size = 86
+text = "beat lines: on"
+flat = true
+alignment = 0
+icon_alignment = 1
+
+[node name="ratings" type="Button" parent="settings"]
+offset_left = 66.0
+offset_top = 527.0
+offset_right = 706.0
+offset_bottom = 687.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_dob7g")
+theme_override_font_sizes/font_size = 86
+text = "gay rating: off"
+flat = true
+alignment = 0
+icon_alignment = 1
+
+[node name="lyrics" type="Button" parent="settings"]
+offset_left = 66.0
+offset_top = 687.0
+offset_right = 506.0
+offset_bottom = 847.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_dob7g")
+theme_override_font_sizes/font_size = 86
+text = "lyrics: on"
+flat = true
+alignment = 0
+icon_alignment = 1
+
+[node name="bar" type="Sprite2D" parent="settings"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1042, 287)
+scale = Vector2(284.75, 9.125)
+texture = ExtResource("2_eort7")
+
+[node name="ball" type="Sprite2D" parent="settings"]
+position = Vector2(1175, 287)
+scale = Vector2(0.304762, 0.304762)
+texture = ExtResource("5_tysh6")
+
+[node name="Area2D2" type="Area2D" parent="settings/ball"]
+position = Vector2(0, 0.000549316)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="settings/ball/Area2D2"]
+shape = SubResource("CircleShape2D_k2vra")
 
 [node name="disclaimer" type="Node2D" parent="."]
 visible = false

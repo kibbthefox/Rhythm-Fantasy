@@ -1,6 +1,6 @@
 extends Sprite2D
 
-var keybind:String = "v"
+var keybind:String = "d"
 var active:Array = [-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]
 var w1:int = 0
 var w2:int = 0
@@ -14,11 +14,11 @@ var three = false
 # sets default keybind for each key
 func _ready() -> void:
 	if self.name == "1":
-		keybind = "b"
+		keybind = "f"
 	elif self.name == "2":
-		keybind = "n"
+		keybind = "j"
 	elif self.name == "3":
-		keybind = "m"
+		keybind = "k"
 
 
 func _input(_event: InputEvent) -> void:
