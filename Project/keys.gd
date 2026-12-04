@@ -140,11 +140,9 @@ func hit(note:int,type:int):
 func _process(_delta: float) -> void:
 	if G.holdstatus[int(self.name)] == 1:
 		if Input.is_action_just_released(str(keybind)) and three == false:
-			print(three)
 			G.holdstatus[int(self.name)] = 2
 			G.combo = 0
 			G.broken[int(self.name)] = true
 		elif three == true:
-			print(three)
 			G.holdstatus[int(self.name)] = 0
 			three = false

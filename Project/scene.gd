@@ -7,7 +7,7 @@ var beat:int = 1
 var select:int = 0
 var song:Array = G.bodys
 var bp = song[0]
-var playing:bool = true
+var playing:bool = false
 
 # Sets point + combo text
 func _process(_delta: float) -> void:
@@ -40,7 +40,6 @@ func _physics_process(_delta: float) -> void:
 		# Tells notes to go
 		if beattime == 1 and bp !=3 and bp !=5:
 			go(song[select+beat])
-			print(song[select+beat])
 		# Counts measures/beats
 		beattime +=  1
 		measuretime += 1

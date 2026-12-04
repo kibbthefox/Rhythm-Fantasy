@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://7meloxhw6y8d"]
+[gd_scene load_steps=19 format=3 uid="uid://7meloxhw6y8d"]
 
 [ext_resource type="Texture2D" uid="uid://d0ocy815quvl5" path="res://assets/IMG_3691.JPG" id="1_4cvuw"]
 [ext_resource type="Script" uid="uid://dsk5wi2bepq2s" path="res://scene.gd" id="1_j2eoc"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://jxnddx4suf8v" path="res://rating.gd" id="13_g2wh3"]
 [ext_resource type="Script" uid="uid://b5i8u8tuncnlb" path="res://menu.gd" id="15_qqsh0"]
 [ext_resource type="Texture2D" uid="uid://b2frwd7qqc4iv" path="res://assets/graphic.png" id="16_qqsh0"]
+[ext_resource type="Script" uid="uid://b3nst0nggvb3" path="res://ball.gd" id="17_k2vra"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k2vra"]
 radius = 233.338
@@ -544,7 +545,6 @@ script = ExtResource("13_g2wh3")
 metadata/_edit_use_anchors_ = true
 
 [node name="menu" type="Node2D" parent="."]
-visible = false
 script = ExtResource("15_qqsh0")
 
 [node name="bg" type="Sprite2D" parent="menu"]
@@ -634,7 +634,6 @@ icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="settings" type="Node2D" parent="."]
-visible = false
 
 [node name="bg" type="Sprite2D" parent="settings"]
 position = Vector2(1152, 648)
@@ -661,15 +660,33 @@ flat = true
 icon_alignment = 1
 
 [node name="musicvol" type="RichTextLabel" parent="settings"]
-offset_left = 66.0
+offset_left = 70.0
 offset_top = 207.0
-offset_right = 709.0
+offset_right = 713.0
 offset_bottom = 367.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("6_dob7g")
 theme_override_font_sizes/normal_font_size = 86
-text = "music volume:"
+text = "Music Volume:"
 vertical_alignment = 1
+
+[node name="bar" type="Sprite2D" parent="settings"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1042, 287)
+scale = Vector2(284.75, 9.125)
+texture = ExtResource("2_eort7")
+
+[node name="ball" type="Sprite2D" parent="settings"]
+position = Vector2(1175, 287)
+scale = Vector2(0.304762, 0.304762)
+texture = ExtResource("5_tysh6")
+
+[node name="Area2D" type="Area2D" parent="settings/ball"]
+position = Vector2(0, 0.000549316)
+script = ExtResource("17_k2vra")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="settings/ball/Area2D"]
+shape = SubResource("CircleShape2D_k2vra")
 
 [node name="beatlines" type="Button" parent="settings"]
 offset_left = 66.0
@@ -686,7 +703,7 @@ theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("6_dob7g")
 theme_override_font_sizes/font_size = 86
-text = "beat lines: on"
+text = "Beat Lines: on"
 flat = true
 alignment = 0
 icon_alignment = 1
@@ -706,7 +723,7 @@ theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("6_dob7g")
 theme_override_font_sizes/font_size = 86
-text = "gay rating: off"
+text = "Gay Rating: off"
 flat = true
 alignment = 0
 icon_alignment = 1
@@ -726,27 +743,52 @@ theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("6_dob7g")
 theme_override_font_sizes/font_size = 86
-text = "lyrics: on"
+text = "Lyrics: on"
 flat = true
 alignment = 0
 icon_alignment = 1
 
-[node name="bar" type="Sprite2D" parent="settings"]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1042, 287)
-scale = Vector2(284.75, 9.125)
-texture = ExtResource("2_eort7")
+[node name="keybinds" type="RichTextLabel" parent="settings"]
+offset_left = 70.0
+offset_top = 847.0
+offset_right = 609.0
+offset_bottom = 1007.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 86
+text = "Keybinds:"
+vertical_alignment = 1
 
-[node name="ball" type="Sprite2D" parent="settings"]
-position = Vector2(1175, 287)
-scale = Vector2(0.304762, 0.304762)
-texture = ExtResource("5_tysh6")
+[node name="keybinds2" type="RichTextLabel" parent="settings"]
+offset_left = 483.0
+offset_top = 847.0
+offset_right = 967.0
+offset_bottom = 1007.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 86
+text = "D F J K"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Area2D2" type="Area2D" parent="settings/ball"]
-position = Vector2(0, 0.000549316)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="settings/ball/Area2D2"]
-shape = SubResource("CircleShape2D_k2vra")
+[node name="change" type="Button" parent="settings"]
+offset_left = 998.0
+offset_top = 847.0
+offset_right = 1438.0
+offset_bottom = 1007.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_dob7g")
+theme_override_font_sizes/font_size = 86
+text = "Change"
+flat = true
+icon_alignment = 1
 
 [node name="disclaimer" type="Node2D" parent="."]
 visible = false
@@ -789,3 +831,7 @@ horizontal_alignment = 1
 [connection signal="pressed" from="menu/play" to="menu" method="_on_play_pressed"]
 [connection signal="pressed" from="menu/about" to="menu" method="_on_about_pressed"]
 [connection signal="pressed" from="menu/settings" to="menu" method="_on_settings_pressed"]
+[connection signal="pressed" from="settings/back" to="menu" method="_on_back_settings_pressed"]
+[connection signal="pressed" from="settings/beatlines" to="menu" method="_on_beatlines_pressed"]
+[connection signal="pressed" from="settings/ratings" to="menu" method="_on_ratings_pressed"]
+[connection signal="pressed" from="settings/lyrics" to="menu" method="_on_lyrics_pressed"]
