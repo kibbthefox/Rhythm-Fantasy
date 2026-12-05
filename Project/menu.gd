@@ -11,8 +11,11 @@ func _ready() -> void:
 
 
 func _on_play_pressed() -> void:
-	$"..".playing = true
+	$"../songs".visible = true
 	self.visible = false
+func _on_back_songs_pressed() -> void:
+	self.visible = true
+	$"../songs".visible = false
 
 
 func _on_about_pressed() -> void:
@@ -88,3 +91,12 @@ func _process(_delta: float) -> void:
 		for i in 4:
 			get_tree().root.get_node("Scene").get_node("open").get_node(str(i)).keybind = keybind[i]
 		keybind = [' ',' ',' ',' ']
+
+
+func _on_songs_pressed(song:int) -> void:
+	$"../songs".visible = false
+	$"../Menu".stop()
+	if song == 6:
+		$"..".song = G.bodys
+		$"../Music".stream = load("res://assets/Songs/06 Bodys.mp3")
+		$"..".playing = true

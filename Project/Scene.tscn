@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://67uknsciq8u0" path="res://notes.gd" id="2_j2eoc"]
 [ext_resource type="Script" uid="uid://da2lav322ovk0" path="res://held.gd" id="3_7mckg"]
 [ext_resource type="Texture2D" uid="uid://kksd0ke4vv2s" path="res://assets/Circle.png" id="5_tysh6"]
-[ext_resource type="AudioStream" uid="uid://cr7n844qktst4" path="res://assets/Songs/06 Bodys.mp3" id="6_567bu"]
 [ext_resource type="FontFile" uid="uid://blx6yco87sn67" path="res://assets/Fonts/songs.ttf" id="6_dob7g"]
+[ext_resource type="AudioStream" uid="uid://cr7n844qktst4" path="res://assets/Songs/06 Bodys.mp3" id="6_fidkn"]
 [ext_resource type="AudioStream" uid="uid://c0b3pvgquaewg" path="res://assets/menu.mp3" id="7_fidkn"]
 [ext_resource type="Texture2D" uid="uid://c2hnyaw2ajaiv" path="res://assets/Open.png" id="8_q6i3i"]
 [ext_resource type="Texture2D" uid="uid://biyf5dg04nhgs" path="res://assets/block.png" id="9_567bu"]
@@ -52,7 +52,7 @@ region_enabled = true
 region_rect = Rect2(145, 60, 400, 590)
 
 [node name="beat lines" type="Node2D" parent="."]
-position = Vector2(1152, 816)
+position = Vector2(1152, 834)
 scale = Vector2(426, 5.00002)
 
 [node name="beat2" type="Sprite2D" parent="beat lines"]
@@ -186,11 +186,10 @@ horizontal_alignment = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("6_567bu")
+stream = ExtResource("6_fidkn")
 
 [node name="Menu" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_fidkn")
-volume_db = -5.0
 autoplay = true
 playback_type = 1
 parameters/looping = true
@@ -596,10 +595,10 @@ horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="play" type="Button" parent="menu"]
-offset_left = 921.0
-offset_top = 640.0
-offset_right = 1360.0
-offset_bottom = 828.0
+offset_left = 933.0
+offset_top = 626.0
+offset_right = 1372.0
+offset_bottom = 814.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
@@ -616,9 +615,9 @@ icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="about" type="Button" parent="menu"]
-offset_left = 184.0
+offset_left = 165.0
 offset_top = 328.0
-offset_right = 623.0
+offset_right = 604.0
 offset_bottom = 516.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -636,10 +635,10 @@ icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="settings" type="Button" parent="menu"]
-offset_left = 1691.0
-offset_top = 948.0
-offset_right = 2130.0
-offset_bottom = 1136.0
+offset_left = 1700.0
+offset_top = 924.0
+offset_right = 2139.0
+offset_bottom = 1112.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
@@ -654,6 +653,171 @@ text = "settings"
 flat = true
 icon_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="songs" type="Node2D" parent="."]
+visible = false
+
+[node name="bg" type="Sprite2D" parent="songs"]
+position = Vector2(1152, 648)
+scale = Vector2(1152, 648)
+texture = ExtResource("2_eort7")
+
+[node name="songs" type="RichTextLabel" parent="songs"]
+offset_top = 112.0
+offset_right = 2304.0
+offset_bottom = 306.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 140
+text = "Songs"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="col1" type="RichTextLabel" parent="songs"]
+offset_left = 272.0
+offset_top = 290.0
+offset_right = 1217.0
+offset_bottom = 1227.0
+theme_override_colors/default_color = Color(0, 0, 0, 0.415686)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 64
+text = "My Boy (Twin Fantasy)
+
+
+Beach Life-in-Death
+
+
+Stop Smoking (We Love You)
+
+
+Sober to Death
+
+
+Nervous Young Inhumans"
+vertical_alignment = 1
+
+[node name="col3" type="RichTextLabel" parent="songs"]
+offset_left = 50.0
+offset_top = 290.0
+offset_right = 272.0
+offset_bottom = 1227.0
+theme_override_colors/default_color = Color(0, 0, 0, 0.415686)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 64
+text = "2:53
+
+
+13:19
+
+
+1:29
+
+
+5:04
+
+
+5:26"
+vertical_alignment = 1
+
+[node name="col2" type="RichTextLabel" parent="songs"]
+offset_left = 1130.0
+offset_top = 290.0
+offset_right = 2032.0
+offset_bottom = 1227.0
+theme_override_colors/default_color = Color(0, 0, 0, 0.415686)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 64
+text = "
+
+
+Cute Thing
+
+
+High to Death
+
+
+Famous Prophets (Stars)
+
+
+Twin Fantasy (Those Boys)"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Bodys" type="Button" parent="songs"]
+modulate = Color(0, 0, 0, 1)
+offset_left = 1796.0
+offset_top = 290.0
+offset_right = 2036.0
+offset_bottom = 445.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_dob7g")
+theme_override_font_sizes/font_size = 64
+text = "Bodys
+"
+flat = true
+alignment = 2
+
+[node name="col5" type="RichTextLabel" parent="songs"]
+offset_left = 2032.0
+offset_top = 290.0
+offset_right = 2254.0
+offset_bottom = 1227.0
+rotation = 6.28318
+theme_override_colors/default_color = Color(0, 0, 0, 0.415686)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 64
+text = "6:47
+
+
+5:39
+
+
+7:39
+
+
+16:10
+
+
+6:54"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="back" type="Button" parent="songs"]
+offset_top = 16.0
+offset_right = 439.0
+offset_bottom = 204.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_g2wh3")
+theme_override_font_sizes/font_size = 86
+text = "back
+"
+flat = true
+icon_alignment = 1
+
+[node name="White" type="Sprite2D" parent="songs"]
+position = Vector2(579, 1053)
+scale = Vector2(538.5, 204)
+texture = ExtResource("2_eort7")
+
+[node name="bodys2" type="RichTextLabel" parent="songs"]
+offset_left = 63.0
+offset_top = 856.0
+offset_right = 1139.0
+offset_bottom = 1247.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 64
+text = "Only 'Bodys' is available for playing as this game is early in development. Check back later for the full album!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="settings" type="Node2D" parent="."]
 visible = false
@@ -884,6 +1048,8 @@ horizontal_alignment = 1
 [connection signal="pressed" from="menu/play" to="menu" method="_on_play_pressed"]
 [connection signal="pressed" from="menu/about" to="menu" method="_on_about_pressed"]
 [connection signal="pressed" from="menu/settings" to="menu" method="_on_settings_pressed"]
+[connection signal="pressed" from="songs/Bodys" to="menu" method="_on_songs_pressed" binds= [6]]
+[connection signal="pressed" from="songs/back" to="menu" method="_on_back_songs_pressed"]
 [connection signal="pressed" from="settings/back" to="menu" method="_on_back_settings_pressed"]
 [connection signal="pressed" from="settings/beatlines" to="menu" method="_on_beatlines_pressed"]
 [connection signal="pressed" from="settings/ratings" to="menu" method="_on_ratings_pressed"]
