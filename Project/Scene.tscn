@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://7meloxhw6y8d"]
+[gd_scene load_steps=23 format=3 uid="uid://7meloxhw6y8d"]
 
 [ext_resource type="Texture2D" uid="uid://d0ocy815quvl5" path="res://assets/IMG_3691.JPG" id="1_4cvuw"]
 [ext_resource type="Script" uid="uid://dsk5wi2bepq2s" path="res://scene.gd" id="1_j2eoc"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://kksd0ke4vv2s" path="res://assets/Circle.png" id="5_tysh6"]
 [ext_resource type="AudioStream" uid="uid://cr7n844qktst4" path="res://assets/Songs/06 Bodys.mp3" id="6_567bu"]
 [ext_resource type="FontFile" uid="uid://blx6yco87sn67" path="res://assets/Fonts/songs.ttf" id="6_dob7g"]
+[ext_resource type="AudioStream" uid="uid://c0b3pvgquaewg" path="res://assets/menu.mp3" id="7_fidkn"]
 [ext_resource type="Texture2D" uid="uid://c2hnyaw2ajaiv" path="res://assets/Open.png" id="8_q6i3i"]
 [ext_resource type="Texture2D" uid="uid://biyf5dg04nhgs" path="res://assets/block.png" id="9_567bu"]
 [ext_resource type="Texture2D" uid="uid://krv7r42tscvc" path="res://assets/Fill.png" id="9_q6i3i"]
@@ -17,9 +18,23 @@
 [ext_resource type="Script" uid="uid://b5i8u8tuncnlb" path="res://menu.gd" id="15_qqsh0"]
 [ext_resource type="Texture2D" uid="uid://b2frwd7qqc4iv" path="res://assets/graphic.png" id="16_qqsh0"]
 [ext_resource type="Script" uid="uid://b3nst0nggvb3" path="res://ball.gd" id="17_k2vra"]
+[ext_resource type="Texture2D" uid="uid://j6biwljet3l1" path="res://assets/Play.png" id="18_p6bqf"]
+[ext_resource type="Texture2D" uid="uid://bouqptv2bqkmc" path="res://assets/Pause.png" id="19_fidkn"]
+[ext_resource type="Script" uid="uid://bxso3qgbe8poi" path="res://testaudio.gd" id="20_y5tvv"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_k2vra"]
-radius = 233.338
+[sub_resource type="SpriteFrames" id="SpriteFrames_hvxgu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_p6bqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_fidkn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Scene" type="Node2D"]
 script = ExtResource("1_j2eoc")
@@ -172,6 +187,13 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_567bu")
+
+[node name="Menu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_fidkn")
+volume_db = -5.0
+autoplay = true
+playback_type = 1
+parameters/looping = true
 
 [node name="held" type="Node2D" parent="."]
 
@@ -634,11 +656,52 @@ icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="settings" type="Node2D" parent="."]
+visible = false
 
 [node name="bg" type="Sprite2D" parent="settings"]
 position = Vector2(1152, 648)
 scale = Vector2(1152, 648)
 texture = ExtResource("2_eort7")
+
+[node name="bar" type="Sprite2D" parent="settings"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1042, 287)
+scale = Vector2(284.75, 9.125)
+texture = ExtResource("2_eort7")
+
+[node name="musicvol" type="RichTextLabel" parent="settings"]
+offset_left = 70.0
+offset_top = 207.0
+offset_right = 713.0
+offset_bottom = 367.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 86
+text = "Music Volume:"
+vertical_alignment = 1
+
+[node name="keybinds" type="RichTextLabel" parent="settings"]
+offset_left = 70.0
+offset_top = 847.0
+offset_right = 609.0
+offset_bottom = 1007.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 86
+text = "Keybinds:"
+vertical_alignment = 1
+
+[node name="keybinds2" type="RichTextLabel" parent="settings"]
+offset_left = 483.0
+offset_top = 847.0
+offset_right = 967.0
+offset_bottom = 1007.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 86
+text = "d f j k"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="back" type="Button" parent="settings"]
 offset_top = 16.0
@@ -658,35 +721,6 @@ text = "back
 "
 flat = true
 icon_alignment = 1
-
-[node name="musicvol" type="RichTextLabel" parent="settings"]
-offset_left = 70.0
-offset_top = 207.0
-offset_right = 713.0
-offset_bottom = 367.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = ExtResource("6_dob7g")
-theme_override_font_sizes/normal_font_size = 86
-text = "Music Volume:"
-vertical_alignment = 1
-
-[node name="bar" type="Sprite2D" parent="settings"]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(1042, 287)
-scale = Vector2(284.75, 9.125)
-texture = ExtResource("2_eort7")
-
-[node name="ball" type="Sprite2D" parent="settings"]
-position = Vector2(1175, 287)
-scale = Vector2(0.304762, 0.304762)
-texture = ExtResource("5_tysh6")
-
-[node name="Area2D" type="Area2D" parent="settings/ball"]
-position = Vector2(0, 0.000549316)
-script = ExtResource("17_k2vra")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="settings/ball/Area2D"]
-shape = SubResource("CircleShape2D_k2vra")
 
 [node name="beatlines" type="Button" parent="settings"]
 offset_left = 66.0
@@ -748,29 +782,6 @@ flat = true
 alignment = 0
 icon_alignment = 1
 
-[node name="keybinds" type="RichTextLabel" parent="settings"]
-offset_left = 70.0
-offset_top = 847.0
-offset_right = 609.0
-offset_bottom = 1007.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = ExtResource("6_dob7g")
-theme_override_font_sizes/normal_font_size = 86
-text = "Keybinds:"
-vertical_alignment = 1
-
-[node name="keybinds2" type="RichTextLabel" parent="settings"]
-offset_left = 483.0
-offset_top = 847.0
-offset_right = 967.0
-offset_bottom = 1007.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = ExtResource("6_dob7g")
-theme_override_font_sizes/normal_font_size = 86
-text = "D F J K"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="change" type="Button" parent="settings"]
 offset_left = 998.0
 offset_top = 847.0
@@ -789,6 +800,48 @@ theme_override_font_sizes/font_size = 86
 text = "Change"
 flat = true
 icon_alignment = 1
+
+[node name="ball" type="Sprite2D" parent="settings"]
+position = Vector2(1267, 287)
+scale = Vector2(0.304762, 0.304762)
+texture = ExtResource("5_tysh6")
+script = ExtResource("17_k2vra")
+
+[node name="testaudio" type="AnimatedSprite2D" parent="settings"]
+position = Vector2(1449, 288)
+scale = Vector2(0.295238, 0.295238)
+sprite_frames = SubResource("SpriteFrames_hvxgu")
+script = ExtResource("20_y5tvv")
+
+[node name="keybindchange" type="Node2D" parent="."]
+visible = false
+
+[node name="bg" type="Sprite2D" parent="keybindchange"]
+position = Vector2(1152, 648)
+scale = Vector2(1152, 648)
+texture = ExtResource("2_eort7")
+
+[node name="text" type="RichTextLabel" parent="keybindchange"]
+offset_top = 456.0
+offset_right = 2304.0
+offset_bottom = 616.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 86
+text = "Waiting for key inputs"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="keybinds" type="RichTextLabel" parent="keybindchange"]
+offset_top = 659.0
+offset_right = 2304.0
+offset_bottom = 819.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 86
+text = "d f j k"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="disclaimer" type="Node2D" parent="."]
 visible = false
@@ -835,3 +888,4 @@ horizontal_alignment = 1
 [connection signal="pressed" from="settings/beatlines" to="menu" method="_on_beatlines_pressed"]
 [connection signal="pressed" from="settings/ratings" to="menu" method="_on_ratings_pressed"]
 [connection signal="pressed" from="settings/lyrics" to="menu" method="_on_lyrics_pressed"]
+[connection signal="pressed" from="settings/change" to="menu" method="_on_change_pressed"]
