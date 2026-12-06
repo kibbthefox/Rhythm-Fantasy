@@ -122,19 +122,19 @@ func hit(note:int,type:int):
 			get_tree().root.get_node("Scene").get_node("ratingtext").get_node(str(self.name)).display(3)
 			G.points += 40 * (1.0 + G.combo/100.0)
 			G.combo += 1
+			G.hitrate[0] += 1 
 		elif path.get_node(str(note)).position.y >= 1106 and 1246 >= path.get_node(str(note)).position.y:
 			path.get_node(str(note)).hit()
 			get_tree().root.get_node("Scene").get_node("ratingtext").get_node(str(self.name)).display(2)
 			G.points += 20 * (1.0 + G.combo/100.0)
 			G.combo += 1
+			G.hitrate[1] += 1 
 		elif path.get_node(str(note)).position.y >= 1026 and 1326 >= path.get_node(str(note)).position.y:
 			path.get_node(str(note)).hit()
 			get_tree().root.get_node("Scene").get_node("ratingtext").get_node(str(self.name)).display(1)
 			G.points += 10 * (1.0 + G.combo/100.0)
 			G.combo += 1
-		elif path.get_node(str(note)).position.y < 1026 and 1326 < path.get_node(str(note)).position.y:
-			get_tree().root.get_node("Scene").get_node("ratingtext").get_node(str(self.name)).display(0)
-			G.combo = 0
+			G.hitrate[2] += 1 
 
 # deletes line+note if hold is broken
 func _process(_delta: float) -> void:
@@ -142,6 +142,7 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_released(str(keybind)) and three == false:
 			G.holdstatus[int(self.name)] = 2
 			G.combo = 0
+			G.hitrate[3] += 1 
 			G.broken[int(self.name)] = true
 		elif three == true:
 			G.holdstatus[int(self.name)] = 0

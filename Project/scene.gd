@@ -2,7 +2,6 @@ extends Node2D
 
 var beattime:int = 1
 var measuretime:int = 1
-var measure:int = 0
 var beat:int = 1
 var select:int = 0
 var song:Array = G.bodys
@@ -47,12 +46,12 @@ func _physics_process(_delta: float) -> void:
 			beat += 1
 			beattime = 1
 		if measuretime > 240 and bp !=3 and bp !=5:
-			measure += 1
 			beat = 1
 			select += bp + 1
 			measuretime = 1
 		# Makes lyrics scroll
-		$lyrics.position.y -= 0.075
+		$"6lyrics".position.y -= 0.075
+		$"6lyricscensored".position.y -= 0.075
 
 # Tells notes to go
 func go(notes:Array):

@@ -31,6 +31,7 @@ func _process(_delta: float) -> void:
 		position.y = resetpos
 	if position.y >= 1326.0:
 		G.combo = 0
+		G.hitrate[3] += 1 
 		get_tree().root.get_node("Scene").get_node("ratingtext").get_node(str(int(int(self.name) - 4*floor(float(self.name) / 4.0)))).display(0)
 		if type == 2:
 			G.broken[int(int(self.name) - 4*floor(float(self.name) / 4.0))] = true

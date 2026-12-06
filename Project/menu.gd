@@ -4,37 +4,54 @@ var onoff:Array = [1,0,1]
 var alphabet:Array = ['q','w','e','r','t','y','u','i','o','p','a','s','d','f','g','h','j','k','l','z','x','c','v','b','n','m']
 var keybind:Array = [' ',' ',' ',' ']
 var kbhelp:int = 0
+var censor:bool = false
+var lyrics:bool = true
+var bestcombo:int = 0
 
 
 func _ready() -> void:
 	$"../disclaimer".visible = true
 
 
+# Songs
 func _on_play_pressed() -> void:
 	$"../songs".visible = true
 	self.visible = false
 func _on_back_songs_pressed() -> void:
 	self.visible = true
 	$"../songs".visible = false
+func _on_songs_pressed(song:int) -> void:
+	$"../songs".visible = false
+	$"../Menu".stop()
+	if song == 6:
+		if censor == true:
+			$"../Music".stream = load("res://assets/Songs/06 censor.mp3")
+		else:
+			$"../Music".stream = load("res://assets/Songs/06 Bodys.mp3")
+		$"..".song = G.bodys
+		$"..".playing = true
 
 
+# About
 func _on_about_pressed() -> void:
-	pass # Replace with function body.
+	$"../about".visible = true
+	self.visible = false
+func _on_back_about_pressed() -> void:
+	self.visible = true
+	$"../about".visible = false
 
 
+# Settings
 func _on_settings_pressed() -> void:
 	$"../settings".visible = true
 	$"../menu".visible = false
 	$"../Menu".stream_paused = true
 func _on_back_settings_pressed() -> void:
-	print("back")
 	$"../menu".visible = true
 	$"../Menu".stream_paused = false
 	$"../settings".visible = false
 	$"../Music".stop()
 	$"../settings/testaudio".frame = 0
-
-
 func _on_beatlines_pressed() -> void:
 	if onoff[0] == 1:
 		$"../settings/beatlines".text = "Beat Lines: off"
@@ -44,8 +61,6 @@ func _on_beatlines_pressed() -> void:
 		$"../settings/beatlines".text = "Beat Lines: on"
 		$"../beat lines".visible = true
 		onoff[0] = 1
-
-
 func _on_ratings_pressed() -> void:
 	if onoff[1] == 1:
 		$"../settings/ratings".text = "Gay Rating: off"
@@ -57,25 +72,80 @@ func _on_ratings_pressed() -> void:
 		for i in 4:
 			get_tree().root.get_node("Scene").get_node("ratingtext").get_node(str(i)).gayrating = true
 		onoff[1] = 1
-
-
 func _on_lyrics_pressed() -> void:
 	if onoff[2] == 1:
 		$"../settings/lyrics".text = "Lyrics: off"
-		$"../lyrics".visible = false
+		lyrics = false
 		onoff[2] = 0
 	else:
 		$"../settings/lyrics".text = "Lyrics: on"
-		$"../lyrics".visible = true
+		lyrics = true
 		onoff[2] = 1
-
-
 func _on_change_pressed() -> void:
 	$"../keybindchange".visible = true
 	$"../settings".visible = false
+func _on_censor_pressed() -> void:
+	if censor == false:
+		censor = true
+		$"../settings/censor".text = "Censoring: on"
+	else:
+		censor = false
+		$"../settings/censor".text = "Censoring: off"
+
+
+# Loads level finish screen
+func _on_music_finished() -> void:
+	$"..".playing = false
+	$"..".beattime = 1
+	$"..".measuretime = 1
+	$"..".beat = 1
+	$"..".select = 0
+	$"..".bp = $"..".song[0]
+	if G.points > G.Highscores[5]:
+		G.Highscores[5] = floor(G.points)
+	$"../finished/highscore".text = "Highscore
+" + str(int(G.Highscores[5]))
+	$"../finished/combo".text = "Best Combo
+" + str(bestcombo)
+	$"../finished/points".text = "Points
+" + str(int(floor(G.points)))
+	$"../finished/accuracy".text = "Accuracy
+"+str(snappedf(((G.hitrate[0]+G.hitrate[1]+G.hitrate[2])/(G.hitrate[0]+G.hitrate[1]+G.hitrate[2]+G.hitrate[3])*100),0.01))+"%"
+	$"../finished/miss".text = "</3
+" + str(G.hitrate[3])
+	$"../finished/eh".text = "eh
+" + str(G.hitrate[2])
+	$"../finished/swag".text = "swag
+" + str(G.hitrate[1])
+	$"../finished/myboy".text = "my boy
+" + str(G.hitrate[0])
+	$"../songs/bodyshighscore".text = "Highscore : "+str(G.Highscores[5])
+	$"../finished".visible = true
+func _on_done_pressed() -> void:
+	$"../6lyrics".position.y = 1604.0
+	$"../6lyricscensored".position.y = 1604.0
+	$"../Menu".play()
+	$"../songs".visible = true
+	$"../finished".visible = false
+	G.combo = 0
+	bestcombo = 0
+	G.points = 0
+	G.hitrate = [0,0,0,0]
 
 
 func _process(_delta: float) -> void:
+	if G.combo > bestcombo:
+		bestcombo = G.combo
+	if lyrics == true:
+		if censor == true:
+			$"../6lyrics".visible = false
+			$"../6lyricscensored".visible = true
+		else:
+			$"../6lyrics".visible = true
+			$"../6lyricscensored".visible = false
+	else:
+		$"../6lyrics".visible = false
+		$"../6lyricscensored".visible = false
 	if $"../keybindchange".visible == true:
 		for i in 26:
 			if Input.is_action_just_pressed(alphabet[i]):
@@ -91,12 +161,3 @@ func _process(_delta: float) -> void:
 		for i in 4:
 			get_tree().root.get_node("Scene").get_node("open").get_node(str(i)).keybind = keybind[i]
 		keybind = [' ',' ',' ',' ']
-
-
-func _on_songs_pressed(song:int) -> void:
-	$"../songs".visible = false
-	$"../Menu".stop()
-	if song == 6:
-		$"..".song = G.bodys
-		$"../Music".stream = load("res://assets/Songs/06 Bodys.mp3")
-		$"..".playing = true

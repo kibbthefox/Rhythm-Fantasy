@@ -6,6 +6,7 @@ var Highscores:Array = [0,0,0,0,0,0,0,0,0,0]
 var points:float = 0
 var combo:int = 0
 var holdstatus:Array = [0,0,0,0]
+var hitrate:Array = [0,0,0,0]
 
 # 5 = Play audio
 # 3 = End song
