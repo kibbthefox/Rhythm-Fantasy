@@ -4,9 +4,11 @@ var beattime:int = 1
 var measuretime:int = 1
 var beat:int = 1
 var select:int = 0
-var song:Array = G.bodys
+var song:Array = [1]
 var bp = song[0]
 var playing:bool = false
+var lyrichelp:Array = [[0],[0],[0],[0],[0],G.bodys,[0],[0],[0],[0]]
+var lyrichelptwo:Array = [0,0,0,0,0,0.075,0,0,0,0]
 
 # Sets point + combo text
 func _process(_delta: float) -> void:
@@ -50,8 +52,10 @@ func _physics_process(_delta: float) -> void:
 			select += bp + 1
 			measuretime = 1
 		# Makes lyrics scroll
-		$"6lyrics".position.y -= 0.075
-		$"6lyricscensored".position.y -= 0.075
+		for i in 10:
+			if song is Array:
+				if song == lyrichelp[i]:
+					$"lyrics".position.y -= lyrichelptwo[i]
 
 # Tells notes to go
 func go(notes:Array):

@@ -21,6 +21,7 @@ driver/output_latency=1
 [autoload]
 
 G="*res://g.gd"
+L="*res://l.gd"
 
 [display]
 

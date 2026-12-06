@@ -7,6 +7,8 @@ var kbhelp:int = 0
 var censor:bool = false
 var lyrics:bool = true
 var bestcombo:int = 0
+var lyricstartpos: Array = [0,0,0,0,0,1604.0,0,0,0,0]
+var lyrichelp:Array = [0,0,0,0,0,G.bodys,0,0,0,0]
 
 
 func _ready() -> void:
@@ -23,13 +25,13 @@ func _on_back_songs_pressed() -> void:
 func _on_songs_pressed(song:int) -> void:
 	$"../songs".visible = false
 	$"../Menu".stop()
-	if song == 6:
-		if censor == true:
-			$"../Music".stream = load("res://assets/Songs/06 censor.mp3")
-		else:
-			$"../Music".stream = load("res://assets/Songs/06 Bodys.mp3")
-		$"..".song = G.bodys
-		$"..".playing = true
+	if censor == true:
+		$"../Music".stream = load("res://assets/Songs/"+str(song)+"c.mp3")
+	else:
+		$"../Music".stream = load("res://assets/Songs/"+str(song)+".mp3")
+	$"..".song = lyrichelp[song - 1]
+	$"../lyrics".position.y = lyricstartpos[song - 1]
+	$"..".playing = true
 
 
 # About
@@ -95,35 +97,36 @@ func _on_censor_pressed() -> void:
 
 # Loads level finish screen
 func _on_music_finished() -> void:
-	$"..".playing = false
-	$"..".beattime = 1
-	$"..".measuretime = 1
-	$"..".beat = 1
-	$"..".select = 0
-	$"..".bp = $"..".song[0]
-	if G.points > G.Highscores[5]:
-		G.Highscores[5] = floor(G.points)
-	$"../finished/highscore".text = "Highscore
+	if $"../settings".visible == false:
+		$"..".playing = false
+		$"..".beattime = 1
+		$"..".measuretime = 1
+		$"..".beat = 1
+		$"..".song = [1]
+		$"..".select = 0
+		$"..".bp = $"..".song[0]
+		if G.points > G.Highscores[5]:
+			G.Highscores[5] = floor(G.points)
+		$"../finished/highscore".text = "Highscore
 " + str(int(G.Highscores[5]))
-	$"../finished/combo".text = "Best Combo
+		$"../finished/combo".text = "Best Combo
 " + str(bestcombo)
-	$"../finished/points".text = "Points
+		$"../finished/points".text = "Points
 " + str(int(floor(G.points)))
-	$"../finished/accuracy".text = "Accuracy
-"+str(snappedf(((G.hitrate[0]+G.hitrate[1]+G.hitrate[2])/(G.hitrate[0]+G.hitrate[1]+G.hitrate[2]+G.hitrate[3])*100),0.01))+"%"
-	$"../finished/miss".text = "</3
+		print(G.hitrate[0],G.hitrate[1],G.hitrate[2],G.hitrate[3])
+		$"../finished/accuracy".text = "Accuracy
+"+str(snappedf((float(G.hitrate[0]+G.hitrate[1]+G.hitrate[2])/float(G.hitrate[0]+G.hitrate[1]+G.hitrate[2]+G.hitrate[3])*100),0.01))+"%"
+		$"../finished/miss".text = "</3
 " + str(G.hitrate[3])
-	$"../finished/eh".text = "eh
+		$"../finished/eh".text = "eh
 " + str(G.hitrate[2])
-	$"../finished/swag".text = "swag
+		$"../finished/swag".text = "swag
 " + str(G.hitrate[1])
-	$"../finished/myboy".text = "my boy
+		$"../finished/myboy".text = "my boy
 " + str(G.hitrate[0])
-	$"../songs/bodyshighscore".text = "Highscore : "+str(G.Highscores[5])
-	$"../finished".visible = true
+		$"../songs/bodyshighscore".text = "Highscore : "+str(int(G.Highscores[5]))
+		$"../finished".visible = true
 func _on_done_pressed() -> void:
-	$"../6lyrics".position.y = 1604.0
-	$"../6lyricscensored".position.y = 1604.0
 	$"../Menu".play()
 	$"../songs".visible = true
 	$"../finished".visible = false
@@ -138,14 +141,11 @@ func _process(_delta: float) -> void:
 		bestcombo = G.combo
 	if lyrics == true:
 		if censor == true:
-			$"../6lyrics".visible = false
-			$"../6lyricscensored".visible = true
+			$"../lyrics".text = L.bodysc
 		else:
-			$"../6lyrics".visible = true
-			$"../6lyricscensored".visible = false
+			$"../lyrics".text = L.bodys
 	else:
-		$"../6lyrics".visible = false
-		$"../6lyricscensored".visible = false
+		$"../lyrics".visible = false
 	if $"../keybindchange".visible == true:
 		for i in 26:
 			if Input.is_action_just_pressed(alphabet[i]):

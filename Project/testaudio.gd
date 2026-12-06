@@ -14,6 +14,10 @@ func click():
 	if playing == false:
 		playing = true
 		frame = 1
+		if $"../../menu".censor == true:
+			$"../../Music".stream = load("res://assets/Songs/6c.mp3")
+		else:
+			$"../../Music".stream = load("res://assets/Songs/6.mp3")
 		$"../../Music".play()
 	else:
 		playing = false
