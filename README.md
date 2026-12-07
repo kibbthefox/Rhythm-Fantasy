@@ -28,5 +28,10 @@ Uncompress the .zip and open the file. If a windows security window shows up, cl
 ### Linux
 You have to figure this out yourself, I don't know anything about linux </3
 
+## Screenshots
+<img src="README Assets/ss1.png" style="width: 800;">
+
+<img src="README Assets/ss2.png" style="width: 800;">
+
 ## AI Disclosure
 AI was only used to explain code functions. No code in this project was written with AI.
