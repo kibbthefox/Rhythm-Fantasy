@@ -7,9 +7,10 @@ var kbhelp:int = 0
 var censor:bool = false
 var lyrics:bool = true
 var bestcombo:int = 0
-var lyricstartpos: Array = [0,0,0,0,0,1604.0,0,0,0,0]
-var lyrichelp:Array = [0,0,0,0,0,G.bodys,0,0,0,0]
-
+var lyricstartpos: Array = [1304.0,0,0,0,0,1604.0,0,0,0,0]
+var songhelp:Array = [G.myboy,0,0,0,0,G.bodys,0,0,0,0]
+var lyrichelp:Array = [L.myboy,L.beachlid,0,0,0,L.bodys,0,0,0,0,0,0,0,0,0,L.bodysc,0,0,0,0]
+var songbpm:Array = [115,0,0,0,0,144,0,0,0,0]
 
 func _ready() -> void:
 	$"../disclaimer".visible = true
@@ -25,11 +26,19 @@ func _on_back_songs_pressed() -> void:
 func _on_songs_pressed(song:int) -> void:
 	$"../songs".visible = false
 	$"../Menu".stop()
+	$"../lyrics".text = lyrichelp[song - 1]
+	Engine.physics_ticks_per_second = songbpm[song - 1]
 	if censor == true:
-		$"../Music".stream = load("res://assets/Songs/"+str(song)+"c.mp3")
+		if song == 6:
+			$"../lyrics".text = lyrichelp[song - 1+10]
+			$"../Music".stream = load("res://assets/Songs/"+str(song)+"c.mp3")
+		else:
+			$"../lyrics".text = lyrichelp[song - 1]
+			$"../Music".stream = load("res://assets/Songs/"+str(song)+".mp3")
 	else:
+		$"../lyrics".text = lyrichelp[song - 1]
 		$"../Music".stream = load("res://assets/Songs/"+str(song)+".mp3")
-	$"..".song = lyrichelp[song - 1]
+	$"..".song = songhelp[song - 1]
 	$"../lyrics".position.y = lyricstartpos[song - 1]
 	$"..".playing = true
 
@@ -98,6 +107,7 @@ func _on_censor_pressed() -> void:
 # Loads level finish screen
 func _on_music_finished() -> void:
 	if $"../settings".visible == false:
+		get_tree().root.get_node("Scene").get_node("songs").get_node("hs"+str($"..".song)).text = "Highscore : "+str(int(G.Highscores[5]))
 		$"..".playing = false
 		$"..".beattime = 1
 		$"..".measuretime = 1
@@ -124,7 +134,6 @@ func _on_music_finished() -> void:
 " + str(G.hitrate[1])
 		$"../finished/myboy".text = "my boy
 " + str(G.hitrate[0])
-		$"../songs/bodyshighscore".text = "Highscore : "+str(int(G.Highscores[5]))
 		$"../finished".visible = true
 func _on_done_pressed() -> void:
 	$"../Menu".play()
@@ -140,10 +149,7 @@ func _process(_delta: float) -> void:
 	if G.combo > bestcombo:
 		bestcombo = G.combo
 	if lyrics == true:
-		if censor == true:
-			$"../lyrics".text = L.bodysc
-		else:
-			$"../lyrics".text = L.bodys
+		$"../lyrics".visible = true
 	else:
 		$"../lyrics".visible = false
 	if $"../keybindchange".visible == true:

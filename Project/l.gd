@@ -1,5 +1,10 @@
 extends Node
 
+var myboy:String = "my boy we don't see each other much
+it'll take some time
+but somewhere down the line
+we won't be alone"
+
 var bodysc:String = "that's not what I meant to say at all 
 I mean
 I'm sick of meaning, I just want to hold you 
@@ -144,3 +149,14 @@ as long as we move our bodies around a lot
 we'll forget that we forgot how to talk
 
 When we dance"
+
+var beachlid:String = "Last night I drove to Harper's Ferry
+and I thought about you
+there were signs on the roads
+that warned me of stop signs
+the speed limit kept decreasing by ten
+as we entered a town about halfway there
+it was almost raining at the train station
+we put our hoods on our heads at the train station
+we threw rocks into the river
+the river underneath the train tracks"

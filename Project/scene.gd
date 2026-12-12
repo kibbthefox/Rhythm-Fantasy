@@ -7,8 +7,8 @@ var select:int = 0
 var song:Array = [1]
 var bp = song[0]
 var playing:bool = false
-var lyrichelp:Array = [[0],[0],[0],[0],[0],G.bodys,[0],[0],[0],[0]]
-var lyrichelptwo:Array = [0,0,0,0,0,0.075,0,0,0,0]
+var lyrichelp:Array = [G.myboy,[0],[0],[0],[0],G.bodys,[0],[0],[0],[0]]
+var lyrichelptwo:Array = [0.06,0,0,0,0,0.075,0,0,0,0]
 
 # Sets point + combo text
 func _process(_delta: float) -> void:

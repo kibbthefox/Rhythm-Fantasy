@@ -499,6 +499,7 @@ script = ExtResource("13_g2wh3")
 metadata/_edit_use_anchors_ = true
 
 [node name="menu" type="Node2D" parent="."]
+visible = false
 script = ExtResource("15_qqsh0")
 
 [node name="bg" type="Sprite2D" parent="menu"]
@@ -667,7 +668,6 @@ flat = true
 icon_alignment = 1
 
 [node name="songs" type="Node2D" parent="."]
-visible = false
 
 [node name="bg" type="Sprite2D" parent="songs"]
 position = Vector2(1152, 648)
@@ -693,7 +693,7 @@ offset_bottom = 1227.0
 theme_override_colors/default_color = Color(0, 0, 0, 0.415686)
 theme_override_fonts/normal_font = ExtResource("6_dob7g")
 theme_override_font_sizes/normal_font_size = 64
-text = "My Boy (Twin Fantasy)
+text = "
 
 
 Beach Life-in-Death
@@ -755,16 +755,30 @@ Twin Fantasy (Those Boys)"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="bodyshighscore" type="RichTextLabel" parent="songs"]
-offset_left = 1693.0
+[node name="MyBoy" type="Button" parent="songs"]
+modulate = Color(0, 0, 0, 1)
+offset_left = 268.0
+offset_top = 291.0
+offset_right = 981.0
+offset_bottom = 446.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("6_dob7g")
+theme_override_font_sizes/font_size = 64
+text = "My Boy (Twin Fantasy)
+"
+flat = true
+alignment = 0
+
+[node name="hsmyboy" type="RichTextLabel" parent="songs"]
+offset_left = 50.0
 offset_top = 393.0
-offset_right = 2254.0
+offset_right = 611.0
 offset_bottom = 507.0
 theme_override_colors/default_color = Color(0, 0, 0, 0.698039)
 theme_override_fonts/normal_font = ExtResource("6_dob7g")
 theme_override_font_sizes/normal_font_size = 48
 text = "Highscore : N/A"
-horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Bodys" type="Button" parent="songs"]
@@ -781,6 +795,18 @@ text = "Bodys
 "
 flat = true
 alignment = 2
+
+[node name="hsbodys" type="RichTextLabel" parent="songs"]
+offset_left = 1693.0
+offset_top = 393.0
+offset_right = 2254.0
+offset_bottom = 507.0
+theme_override_colors/default_color = Color(0, 0, 0, 0.698039)
+theme_override_fonts/normal_font = ExtResource("6_dob7g")
+theme_override_font_sizes/normal_font_size = 48
+text = "Highscore : N/A"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="col5" type="RichTextLabel" parent="songs"]
 offset_left = 2032.0
@@ -844,6 +870,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="settings" type="Node2D" parent="."]
+visible = false
 
 [node name="bg" type="Sprite2D" parent="settings"]
 position = Vector2(1152, 648)
@@ -1250,6 +1277,7 @@ horizontal_alignment = 1
 [connection signal="pressed" from="menu/about" to="menu" method="_on_about_pressed"]
 [connection signal="pressed" from="menu/settings" to="menu" method="_on_settings_pressed"]
 [connection signal="pressed" from="about/back" to="menu" method="_on_back_about_pressed"]
+[connection signal="pressed" from="songs/MyBoy" to="menu" method="_on_songs_pressed" binds= [1]]
 [connection signal="pressed" from="songs/Bodys" to="menu" method="_on_songs_pressed" binds= [6]]
 [connection signal="pressed" from="songs/back" to="menu" method="_on_back_songs_pressed"]
 [connection signal="pressed" from="settings/back" to="menu" method="_on_back_settings_pressed"]

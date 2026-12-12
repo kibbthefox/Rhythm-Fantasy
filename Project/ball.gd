@@ -1,6 +1,5 @@
 extends HSlider
 
-
 func _ready() -> void:
 	$".".value = 75
 

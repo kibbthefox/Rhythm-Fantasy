@@ -13,6 +13,7 @@ config_version=5
 config/name="Rhythm Game"
 run/main_scene="uid://7meloxhw6y8d"
 config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="uid://c0cqntxw7bnux"
 
 [audio]
 
