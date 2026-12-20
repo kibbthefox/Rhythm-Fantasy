@@ -4,7 +4,7 @@ This project is a four-lane rhythm game centered around the album 'Twin Fantasy'
 
 In my opinion, Twin Fantasy is the best album ever created. It's not only great musically, but also the story of a crumbling relationship is so emotionally moving. The album as a whole has impacted my life heavily. When I set out to make a rhythm game, I eventually decided on Twin Fantasy due to all of this. Most of the game is inspired by the vinyl design/fonts/art/etc. I hope you enjoy the album as much as I did :D
 
-At the moment, the only charted and ready to play is 'Bodys,' the sixth song of the album.
+At the moment, 'Bodys' and 'My Boy' are the only charted songs.
 
 I made this project for the [Hackclub](https://hackclub.com/) Program [Shredder](https://shredder.hackclub.com). I used Godot (GDScript) for scripting and Google/Pixlr (Photo editing website) for finding/making assets. 
 

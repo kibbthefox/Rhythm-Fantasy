@@ -60,21 +60,21 @@ region_rect = Rect2(145, 60, 400, 590)
 position = Vector2(1152, 834)
 scale = Vector2(426, 5.00002)
 
-[node name="beat2" type="Sprite2D" parent="beat lines"]
+[node name="2" type="Sprite2D" parent="beat lines"]
 modulate = Color(0, 0, 0, 1)
-position = Vector2(0, -47.9998)
+position = Vector2(0, -111.6)
 scale = Vector2(1, 1.39999)
 texture = ExtResource("2_eort7")
 
-[node name="beat4" type="Sprite2D" parent="beat lines"]
+[node name="1" type="Sprite2D" parent="beat lines"]
 modulate = Color(0, 0, 0, 1)
-position = Vector2(0, 12)
+position = Vector2(0, -51.5998)
 scale = Vector2(1, 1.39999)
 texture = ExtResource("2_eort7")
 
-[node name="beat3" type="Sprite2D" parent="beat lines"]
+[node name="0" type="Sprite2D" parent="beat lines"]
 modulate = Color(0, 0, 0, 1)
-position = Vector2(0, -108)
+position = Vector2(0, 8.39998)
 scale = Vector2(1, 1.39999)
 texture = ExtResource("2_eort7")
 
@@ -667,6 +667,7 @@ flat = true
 icon_alignment = 1
 
 [node name="songs" type="Node2D" parent="."]
+visible = false
 
 [node name="bg" type="Sprite2D" parent="songs"]
 position = Vector2(1152, 648)
@@ -1101,7 +1102,7 @@ offset_bottom = 306.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("6_dob7g")
 theme_override_font_sizes/normal_font_size = 140
-text = "Bodys"
+text = "Song"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 

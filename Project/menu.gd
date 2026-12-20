@@ -108,8 +108,18 @@ func _on_censor_pressed() -> void:
 func _on_music_finished() -> void:
 	if $"../settings".visible == false:
 		if $"..".song == G.myboy:
-			get_tree().root.get_node("Scene").get_node("songs").get_node("hsmyboy").text = "Highscore : "+str(int(G.Highscores[5]))
+			if G.points > G.Highscores[5]:
+				G.Highscores[5] = floor(G.points)
+			$"../finished/title".text="My Boy (Twin Fantasy)"
+			$"../finished/highscore".text = "Highscore
+" + str(int(G.Highscores[0]))
+			get_tree().root.get_node("Scene").get_node("songs").get_node("hsmyboy").text = "Highscore : "+str(int(G.Highscores[0]))
 		if $"..".song == G.bodys:
+			if G.points > G.Highscores[0]:
+				G.Highscores[0] = floor(G.points)
+			$"../finished/title".text="Bodys"
+			$"../finished/highscore".text = "Highscore
+" + str(int(G.Highscores[5]))
 			get_tree().root.get_node("Scene").get_node("songs").get_node("hsbodys").text = "Highscore : "+str(int(G.Highscores[5]))
 		$"..".playing = false
 		$"..".beattime = 1
@@ -118,10 +128,6 @@ func _on_music_finished() -> void:
 		$"..".song = [1]
 		$"..".select = 0
 		$"..".bp = $"..".song[0]
-		if G.points > G.Highscores[5]:
-			G.Highscores[5] = floor(G.points)
-		$"../finished/highscore".text = "Highscore
-" + str(int(G.Highscores[5]))
 		$"../finished/combo".text = "Best Combo
 " + str(bestcombo)
 		$"../finished/points".text = "Points
