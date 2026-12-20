@@ -131,28 +131,28 @@ parameters/looping = true
 
 [node name="0" type="Sprite2D" parent="held"]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(810, -1379)
+position = Vector2(810, -128)
 scale = Vector2(0.1, 0.3)
 texture = ExtResource("1_4cvuw")
 script = ExtResource("3_7mckg")
 
 [node name="1" type="Sprite2D" parent="held"]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(1038, -1379)
+position = Vector2(1038, -128)
 scale = Vector2(0.1, 0.3)
 texture = ExtResource("1_4cvuw")
 script = ExtResource("3_7mckg")
 
 [node name="2" type="Sprite2D" parent="held"]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(1266, -1379)
+position = Vector2(1266, -128)
 scale = Vector2(0.1, 0.3)
 texture = ExtResource("1_4cvuw")
 script = ExtResource("3_7mckg")
 
 [node name="3" type="Sprite2D" parent="held"]
 self_modulate = Color(0, 0, 0, 1)
-position = Vector2(1494, -1379)
+position = Vector2(1494, -128)
 scale = Vector2(0.1, 0.3)
 texture = ExtResource("1_4cvuw")
 script = ExtResource("3_7mckg")
@@ -203,193 +203,193 @@ texture = ExtResource("9_q6i3i")
 [node name="notes" type="Node2D" parent="."]
 
 [node name="0" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1344)
+position = Vector2(810, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="1" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1344)
+position = Vector2(1038, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="2" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1344)
+position = Vector2(1266, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="3" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1344)
+position = Vector2(1494, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="4" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1344)
+position = Vector2(810, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="5" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1344)
+position = Vector2(1038, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="6" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1344)
+position = Vector2(1266, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="7" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1344)
+position = Vector2(1494, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="8" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1344)
+position = Vector2(810, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="9" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1344)
+position = Vector2(1038, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="10" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1344)
+position = Vector2(1266, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="11" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1344)
+position = Vector2(1494, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="12" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1344)
+position = Vector2(810, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="13" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1344)
+position = Vector2(1038, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="14" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1344)
+position = Vector2(1266, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="15" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1344)
+position = Vector2(1494, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="16" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1344)
+position = Vector2(810, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="17" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1344)
+position = Vector2(1038, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="18" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1344)
+position = Vector2(1266, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="19" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1344)
+position = Vector2(1494, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="20" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1344)
+position = Vector2(810, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="21" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1344)
+position = Vector2(1038, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="22" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1344)
+position = Vector2(1266, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="23" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1344)
+position = Vector2(1494, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="24" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1344)
+position = Vector2(810, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="25" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1344)
+position = Vector2(1038, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="26" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1344)
+position = Vector2(1266, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="27" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1344)
+position = Vector2(1494, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="28" type="Sprite2D" parent="notes"]
-position = Vector2(810, -1344)
+position = Vector2(810, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="29" type="Sprite2D" parent="notes"]
-position = Vector2(1038, -1344)
+position = Vector2(1038, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="30" type="Sprite2D" parent="notes"]
-position = Vector2(1266, -1344)
+position = Vector2(1266, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
 
 [node name="31" type="Sprite2D" parent="notes"]
-position = Vector2(1494, -1344)
+position = Vector2(1494, -96)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_tysh6")
 script = ExtResource("2_j2eoc")
@@ -499,7 +499,6 @@ script = ExtResource("13_g2wh3")
 metadata/_edit_use_anchors_ = true
 
 [node name="menu" type="Node2D" parent="."]
-visible = false
 script = ExtResource("15_qqsh0")
 
 [node name="bg" type="Sprite2D" parent="menu"]
@@ -865,7 +864,7 @@ offset_bottom = 1247.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("6_dob7g")
 theme_override_font_sizes/normal_font_size = 64
-text = "Only 'Bodys' is available for playing as this game is early in development. Check back later for the full album!"
+text = "Only 'Bodys' and 'My Boy' is available for playing as this game is early in development. Check back later for the full album!"
 horizontal_alignment = 1
 vertical_alignment = 1
 

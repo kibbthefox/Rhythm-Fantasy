@@ -107,7 +107,10 @@ func _on_censor_pressed() -> void:
 # Loads level finish screen
 func _on_music_finished() -> void:
 	if $"../settings".visible == false:
-		get_tree().root.get_node("Scene").get_node("songs").get_node("hs"+str($"..".song)).text = "Highscore : "+str(int(G.Highscores[5]))
+		if $"..".song == G.myboy:
+			get_tree().root.get_node("Scene").get_node("songs").get_node("hsmyboy").text = "Highscore : "+str(int(G.Highscores[5]))
+		if $"..".song == G.bodys:
+			get_tree().root.get_node("Scene").get_node("songs").get_node("hsbodys").text = "Highscore : "+str(int(G.Highscores[5]))
 		$"..".playing = false
 		$"..".beattime = 1
 		$"..".measuretime = 1

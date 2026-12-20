@@ -3,7 +3,7 @@ extends Sprite2D
 var going:bool = false
 var time:int = 16
 var clonebool:bool = false
-var startpos = -1416.0
+var startpos = -128.0
 
 
 func _ready() -> void:
